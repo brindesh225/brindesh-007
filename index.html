@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of John Doe - Full Stack Developer">
+<title>John Doe | Full Stack Developer</title>
+<style>
+:root {
+--primary: #2563eb;
+--primary-dark: #1e40af;
+--secondary: #64748b;
+--background: #ffffff;
+--surface: #f8fafc;
+--text: #0f172a;
+--text-light: #475569;
+--border: #e2e8f0;
+--success: #10b981;
+--shadow: rgba(0, 0, 0, 0.1);
+--shadow-lg: rgba(0, 0, 0, 0.15);
+--spacing-xs: 0.5rem;
+--spacing-sm: 1rem;
+--spacing-md: 2rem;
+--spacing-lg: 4rem;
+--spacing-xl: 6rem;
+--border-radius: 0.5rem;
+--transition: all 0.3s ease;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+line-height: 1.6;
+color: var(--text);
+background: var(--background);
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 var(--spacing-sm);
+}
+
+header {
+background: var(--background);
+box-shadow: 0 2px 8px var(--shadow);
+position: sticky;
+top: 0;
+z-index: 1000;
+}
+
+header .container {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-top: var(--spacing-sm);
+padding-bottom: var(--spacing-sm);
+}
+
+.logo {
+font-size: 1.5rem;
+font-weight: 700;
+color: var(--primary);
+text-decoration: none;
+}
+
+nav ul {
+display: flex;
+list-style: none;
+gap: var(--spacing-md);
+}
+
+nav a {
+color: var(--text);
+text-decoration: none;
+font-weight: 500;
+transition: var(--transition);
+padding: var(--spacing-xs) var(--spacing-sm);
+border-radius: var(--border-radius);
+}
+
+nav a:hover {
+color: var(--primary);
+background: var(--surface);
+}
+
+.mobile-menu-toggle {
+display: none;
+background: none;
+border: none;
+font-size: 1.5rem;
+cursor: pointer;
+color: var(--text);
+}
+
+#mobile-menu-checkbox {
+display: none;
+}
+
+.hero {
+background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+color: white;
+padding: var(--spacing-xl) 0;
+text-align: center;
+}
+
+.hero h1 {
+font-size: 3rem;
+margin-bottom: var(--spacing-sm);
+}
+
+.hero p {
+font-size: 1.25rem;
+margin-bottom: var(--spacing-md);
+opacity: 0.95;
+}
+
+.cta-button {
+display: inline-block;
+background: white;
+color: var(--primary);
+padding: var(--spacing-sm) var(--spacing-md);
+border-radius: var(--border-radius);
+text-decoration: none;
+font-weight: 600;
+transition: var(--transition);
+box-shadow: 0 4px 12px var(--shadow-lg);
+}
+
+.cta-button:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 20px var(--shadow-lg);
+}
+
+section {
+padding: var(--spacing-lg) 0;
+}
+
+section h2 {
+font-size: 2.5rem;
+margin-bottom: var(--spacing-md);
+text-align: center;
+color: var(--text);
+}
+
+.about-content {
+display: flex;
+gap: var(--spacing-md);
+align-items: center;
+flex-wrap: wrap;
+}
+
+.about-photo {
+flex: 0 0 200px;
+}
+
+.about-photo svg {
+width: 200px;
+height: 200px;
+border-radius: 50%;
+box-shadow: 0 8px 16px var(--shadow);
+}
+
+.about-text {
+flex: 1;
+min-width: 300px;
+}
+
+.about-text p {
+font-size: 1.125rem;
+color: var(--text-light);
+line-height: 1.8;
+}
+
+.projects-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: var(--spacing-md);
+margin-top: var(--spacing-md);
+}
+
+.project-card {
+background: var(--surface);
+border-radius: var(--border-radius);
+padding: var(--spacing-md);
+box-shadow: 0 4px 12px var(--shadow);
+transition: var(--transition);
+border: 1px solid var(--border);
+}
+
+.project-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 8px 24px var(--shadow-lg);
+}
+
+.project-card h3 {
+color: var(--primary);
+margin-bottom: var(--spacing-sm);
+font-size: 1.5rem;
+}
+
+.project-card p {
+color: var(--text-light);
+margin-bottom: var(--spacing-sm);
+}
+
+.tech-list {
+display: flex;
+flex-wrap: wrap;
+gap: var(--spacing-xs);
+margin-bottom: var(--spacing-sm);
+}
+
+.tech-badge {
+background: var(--primary);
+color: white;
+padding: 0.25rem 0.75rem;
+border-radius: 1rem;
+font-size: 0.875rem;
+font-weight: 500;
+}
+
+.project-link {
+display: inline-block;
+background: var(--primary);
+color: white;
+padding: var(--spacing-xs) var(--spacing-md);
+border-radius: var(--border-radius);
+text-decoration: none;
+font-weight: 500;
+transition: var(--transition);
+margin-top: var(--spacing-sm);
+}
+
+.project-link:hover {
+background: var(--primary-dark);
+}
+
+.skills-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: var(--spacing-md);
+margin-top: var(--spacing-md);
+}
+
+.skill-item {
+background: var(--surface);
+padding: var(--spacing-md);
+border-radius: var(--border-radius);
+border: 1px solid var(--border);
+}
+
+.skill-item h3 {
+color: var(--primary);
+margin-bottom: var(--spacing-sm);
+font-size: 1.25rem;
+}
+
+.skill-bar {
+background: var(--border);
+height: 8px;
+border-radius: 1rem;
+overflow: hidden;
+margin-top: var(--spacing-xs);
+}
+
+.skill-progress {
+background: linear-gradient(90deg, var(--primary), var(--success));
+height: 100%;
+border-radius: 1rem;
+transition: width 1s ease;
+}
+
+.contact-content {
+max-width: 600px;
+margin: var(--spacing-md) auto 0;
+}
+
+.contact-form {
+display: flex;
+flex-direction: column;
+gap: var(--spacing-sm);
+}
+
+.form-group {
+display: flex;
+flex-direction: column;
+}
+
+.form-group label {
+font-weight: 500;
+margin-bottom: var(--spacing-xs);
+color: var(--text);
+}
+
+.form-group input,
+.form-group textarea {
+padding: var(--spacing-sm);
+border: 1px solid var(--border);
+border-radius: var(--border-radius);
+font-family: inherit;
+font-size: 1rem;
+transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+outline: none;
+border-color: var(--primary);
+box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group textarea {
+resize: vertical;
+min-height: 120px;
+}
+
+.submit-button {
+background: var(--primary);
+color: white;
+padding: var(--spacing-sm) var(--spacing-md);
+border: none;
+border-radius: var(--border-radius);
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+transition: var(--transition);
+}
+
+.submit-button:hover {
+background: var(--primary-dark);
+}
+
+.contact-info {
+text-align: center;
+margin-bottom: var(--spacing-md);
+}
+
+.contact-info a {
+color: var(--primary);
+text-decoration: none;
+font-size: 1.125rem;
+font-weight: 500;
+}
+
+.contact-info a:hover {
+text-decoration: underline;
+}
+
+footer {
+background: var(--text);
+color: white;
+padding: var(--spacing-md) 0;
+text-align: center;
+}
+
+.social-links {
+display: flex;
+justify-content: center;
+gap: var(--spacing-md);
+margin-bottom: var(--spacing-sm);
+list-style: none;
+}
+
+.social-links a {
+color: white;
+text-decoration: none;
+font-size: 1.5rem;
+transition: var(--transition);
+display: inline-block;
+}
+
+.social-links a:hover {
+transform: translateY(-3px);
+color: var(--primary);
+}
+
+@media (max-width: 768px) {
+.hero h1 {
+font-size: 2rem;
+}
+
+.hero p {
+font-size: 1rem;
+}
+
+section h2 {
+font-size: 2rem;
+}
+
+nav ul {
+display: none;
+flex-direction: column;
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+background: var(--background);
+box-shadow: 0 4px 8px var(--shadow);
+padding: var(--spacing-sm);
+gap: 0;
+}
+
+nav ul li {
+width: 100%;
+}
+
+nav ul li a {
+display: block;
+padding: var(--spacing-sm);
+}
+
+.mobile-menu-toggle {
+display: block;
+}
+
+#mobile-menu-checkbox:checked ~ nav ul {
+display: flex;
+}
+
+.about-content {
+flex-direction: column;
+text-align: center;
+}
+
+.about-photo {
+margin: 0 auto;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<!-- REPLACE THIS: Change "JD" to your initials or brand name -->
+<a href="#" class="logo">JD</a>
+<input type="checkbox" id="mobile-menu-checkbox" aria-label="Toggle navigation">
+<label for="mobile-menu-checkbox" class="mobile-menu-toggle" aria-label="Menu">☰</label>
+<nav aria-label="Main navigation">
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="container">
+<!-- REPLACE THIS: Change name and tagline -->
+<h1>John Doe</h1>
+<p>Full Stack Developer | Building Digital Experiences</p>
+<a href="#contact" class="cta-button">Get In Touch</a>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<h2>About Me</h2>
+<div class="about-content">
+<div class="about-photo">
+<!-- REPLACE THIS: Replace SVG with your photo or custom avatar -->
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<circle cx="100" cy="100" r="100" fill="#e0e7ff"/>
+<circle cx="100" cy="80" r="30" fill="#6366f1"/>
+<ellipse cx="100" cy="150" rx="50" ry="60" fill="#6366f1"/>
+</svg>
+</div>
+<div class="about-text">
+<!-- REPLACE THIS: Write your own bio -->
+<p>
+I'm a passionate full stack developer with 5+ years of experience creating web applications
+that solve real-world problems. I specialize in modern JavaScript frameworks, cloud architecture,
+and building scalable solutions. When I'm not coding, you'll find me exploring new technologies,
+contributing to open source, or hiking in the mountains.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+<h2>Featured Projects</h2>
+<div class="projects-grid">
+<!-- REPLACE THIS: Update project details, links, and technologies -->
+<article class="project-card">
+<h3>E-Commerce Platform</h3>
+<p>A full-featured online shopping platform with payment integration, inventory management, and real-time analytics.</p>
+<div class="tech-list">
+<span class="tech-badge">React</span>
+<span class="tech-badge">Node.js</span>
+<span class="tech-badge">MongoDB</span>
+<span class="tech-badge">Stripe</span>
+</div>
+<a href="#" class="project-link">View Project</a>
+</article>
+
+<article class="project-card">
+<h3>Task Management App</h3>
+<p>Collaborative project management tool with real-time updates, team chat, and kanban boards for agile workflows.</p>
+<div class="tech-list">
+<span class="tech-badge">Vue.js</span>
+<span class="tech-badge">Firebase</span>
+<span class="tech-badge">TypeScript</span>
+</div>
+<a href="#" class="project-link">View Project</a>
+</article>
+
+<article class="project-card">
+<h3>Weather Dashboard</h3>
+<p>Beautiful weather application with location search, 7-day forecasts, and interactive maps powered by weather APIs.</p>
+<div class="tech-list">
+<span class="tech-badge">React</span>
+<span class="tech-badge">OpenWeather API</span>
+<span class="tech-badge">Mapbox</span>
+</div>
+<a href="#" class="project-link">View Project</a>
+</article>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+<h2>Skills & Technologies</h2>
+<div class="skills-grid">
+<!-- REPLACE THIS: Update skills and proficiency levels -->
+<div class="skill-item">
+<h3>Frontend Development</h3>
+<p>React, Vue.js, TypeScript, HTML5, CSS3</p>
+<div class="skill-bar">
+<div class="skill-progress" style="width: 90%"></div>
+</div>
+</div>
+
+<div class="skill-item">
+<h3>Backend Development</h3>
+<p>Node.js, Express, Python, REST APIs</p>
+<div class="skill-bar">
+<div class="skill-progress" style="width: 85%"></div>
+</div>
+</div>
+
+<div class="skill-item">
+<h3>Database & Cloud</h3>
+<p>MongoDB, PostgreSQL, AWS, Docker</p>
+<div class="skill-bar">
+<div class="skill-progress" style="width: 80%"></div>
+</div>
+</div>
+
+<div class="skill-item">
+<h3>Tools & Workflow</h3>
+<p>Git, CI/CD, Agile, Testing (Jest, Cypress)</p>
+<div class="skill-bar">
+<div class="skill-progress" style="width: 88%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<h2>Get In Touch</h2>
+<div class="contact-content">
+<div class="contact-info">
+<!-- REPLACE THIS: Add your email address -->
+<p>Email me at: <a href="mailto:john.doe@example.com">john.doe@example.com</a></p>
+</div>
+<form class="contact-form" action="mailto:john.doe@example.com" method="post" enctype="text/plain">
+<div class="form-group">
+<label for="name">Name</label>
+<input type="text" id="name" name="name" required>
+</div>
+<div class="form-group">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" required>
+</div>
+<div class="form-group">
+<label for="message">Message</label>
+<textarea id="message" name="message" required></textarea>
+</div>
+<button type="submit" class="submit-button">Send Message</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<ul class="social-links">
+<!-- REPLACE THIS: Add your social media links -->
+<li><a href="#" aria-label="GitHub">⚙</a></li>
+<li><a href="#" aria-label="LinkedIn">💼</a></li>
+<li><a href="#" aria-label="Twitter">🐦</a></li>
+<li><a href="#" aria-label="Email">✉️</a></li>
+</ul>
+<p>&copy; 2025 John Doe. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+// Close mobile menu when clicking a nav link
+document.querySelectorAll('nav a').forEach(link => {
+link.addEventListener('click', () => {
+document.getElementById('mobile-menu-checkbox').checked = false;
+});
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function (e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+});
+});
+</script>
+</body>
+</html>
